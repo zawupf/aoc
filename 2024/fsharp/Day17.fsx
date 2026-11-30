@@ -122,7 +122,7 @@ let findRegisterValue computer =
 
             loop (stack' @ stack)
 
-    loop [ 0, 0UL ]
+    loop [ (0, 0UL) ]
 
 let part1 input = input |> parse |> run |> output
 

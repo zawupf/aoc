@@ -64,7 +64,7 @@ let minimumSteps grid =
 
             loop (next @ stack)
 
-    loop [ 0, 0 ]
+    loop [ (0, 0) ]
 
 let firstBlockingByte bytes =
     let rec loop okDrops failDrops =
