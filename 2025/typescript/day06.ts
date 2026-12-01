@@ -68,6 +68,10 @@ part2.solution = 10189959087258
 
 export const main = import.meta.main
 if (main) {
+    void runMain()
+}
+
+async function runMain() {
     const module: Module = await import(import.meta.path)
 
     const testInput = utils.as_text([

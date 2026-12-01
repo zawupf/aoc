@@ -128,6 +128,10 @@ part2.skip = false
 
 export const main = import.meta.main
 if (main) {
+    void runMain()
+}
+
+async function runMain() {
     const module: Module = await import(import.meta.path)
 
     const testInput = utils.as_lines([

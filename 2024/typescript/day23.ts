@@ -114,6 +114,10 @@ part2.solution = 'ai,bk,dc,dx,fo,gx,hk,kd,os,uz,xn,yk,zs'
 
 export const main = import.meta.main
 if (main) {
+    void runMain()
+}
+
+async function runMain() {
     const module: Module = await import(import.meta.path)
 
     const testInput = utils.as_lines([
