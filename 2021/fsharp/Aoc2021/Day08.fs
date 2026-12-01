@@ -133,7 +133,6 @@ let decodeSum lines =
 
 let input = "08" |> readInputLines |> Seq.toList
 
-let job1 () =
-    input |> countUniqueOutputDigits |> string
+let job1 () = input |> countUniqueOutputDigits |> string
 
 let job2 () = input |> decodeSum |> string

@@ -33,10 +33,7 @@ let thrusterSignalWithFeedback source phases =
     let rec pipeline input =
         let output = amplifiers |> List.fold pipe input
 
-        if amplifiers |> List.last |> isHalted then
-            output
-        else
-            pipeline output
+        if amplifiers |> List.last |> isHalted then output else pipeline output
 
     Some 0L |> pipeline |> Option.get
 
@@ -52,8 +49,6 @@ let maxThrusterSignalWithFeedback source =
     |> Seq.map (thrusterSignalWithFeedback source)
     |> Seq.max
 
-let job1 () =
-    readInputText "07" |> maxThrusterSignal |> string
+let job1 () = readInputText "07" |> maxThrusterSignal |> string
 
-let job2 () =
-    readInputText "07" |> maxThrusterSignalWithFeedback |> string
+let job2 () = readInputText "07" |> maxThrusterSignalWithFeedback |> string

@@ -74,9 +74,7 @@ let ``Day22 example 1`` () =
 
 [<Fact>]
 let ``Day22 example 2`` () =
-    let game = {
-        Players = player, { boss with HitPoints = 14 }
-    }
+    let game = { Players = player, { boss with HitPoints = 14 } }
 
     let actions = [|
         CastSpell(Spell.Recharge)

@@ -44,7 +44,7 @@ let countAllPatternCombinations towels =
     let patterns = towels.Patterns |> Array.map Span.ofString
     let designs = towels.Designs |> Array.map Span.ofString
 
-    let getDesignCount = Utils.useCache<Span, int64> ()
+    let getDesignCount = Utils.useCache<Span, int64>()
 
     let rec countCombinations (design: Span) =
         match design.IsEmpty with

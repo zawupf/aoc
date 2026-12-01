@@ -131,8 +131,6 @@ let part2 sort pairs =
 
 let input = readInputText "13"
 
-let job1 () =
-    input |> Data.parsePairs |> part1 |> string
+let job1 () = input |> Data.parsePairs |> part1 |> string
 
-let job2 () =
-    input |> Data.parsePairs |> part2 Data.sort2 |> string
+let job2 () = input |> Data.parsePairs |> part2 Data.sort2 |> string

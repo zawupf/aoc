@@ -61,5 +61,4 @@ let input = readInputLines "14" |> Seq.toList |> List.map Reindeer.parse
 let job1 () =
     input |> List.map (Reindeer.distanceAfter 2503) |> List.max |> string
 
-let job2 () =
-    input |> Reindeer.maxScoreAfter 2503 |> string
+let job2 () = input |> Reindeer.maxScoreAfter 2503 |> string

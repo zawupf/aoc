@@ -2,28 +2,16 @@ module Day07
 
 open Utils
 
-type Dir = {
-    ParentDir: Dir option
-    Name: string
-    mutable Entries: Entry list
-}
+type Dir = { ParentDir: Dir option; Name: string; mutable Entries: Entry list }
 
-and File = {
-    ParentDir: Dir
-    Name: string
-    Size: uint64
-}
+and File = { ParentDir: Dir; Name: string; Size: uint64 }
 
 and Entry =
     | File of File
     | Dir of Dir
 
 module FS =
-    let empty () = {
-        ParentDir = None
-        Name = ""
-        Entries = []
-    }
+    let empty () = { ParentDir = None; Name = ""; Entries = [] }
 
     let up (dir: Dir) = dir.ParentDir
 
@@ -110,11 +98,7 @@ module FS =
                     | Some _ -> ()
                     | None ->
                         pwd.Entries <-
-                            ({
-                                ParentDir = Some pwd
-                                Name = name
-                                Entries = []
-                             }
+                            ({ ParentDir = Some pwd; Name = name; Entries = [] }
                              |> Dir)
                             :: pwd.Entries
 
@@ -124,11 +108,7 @@ module FS =
                     | Some _ -> ()
                     | None ->
                         pwd.Entries <-
-                            ({
-                                ParentDir = pwd
-                                Name = name
-                                Size = size
-                             }
+                            ({ ParentDir = pwd; Name = name; Size = size }
                              |> File)
                             :: pwd.Entries
 
@@ -156,8 +136,6 @@ let part2 fs =
 
 let input = readInputLines "07" |> Array.toList
 
-let job1 () =
-    input |> FS.parseTerminal |> part1 |> string
+let job1 () = input |> FS.parseTerminal |> part1 |> string
 
-let job2 () =
-    input |> FS.parseTerminal |> part2 |> string
+let job2 () = input |> FS.parseTerminal |> part2 |> string

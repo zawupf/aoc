@@ -66,8 +66,6 @@ let reduceMoleculeMinCount input replacements =
 
 let replacements, molecule = readInputLines "19" |> parseInput
 
-let job1 () =
-    replacements |> generateMoleculesCount molecule |> string
+let job1 () = replacements |> generateMoleculesCount molecule |> string
 
-let job2 () =
-    replacements |> reduceMoleculeMinCount molecule |> string
+let job2 () = replacements |> reduceMoleculeMinCount molecule |> string

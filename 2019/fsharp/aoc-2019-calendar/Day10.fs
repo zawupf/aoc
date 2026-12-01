@@ -64,8 +64,7 @@ let vaporizeOrder asteroids =
     |> List.sortWith compareRotationThenAngle
     |> List.map fst
 
-let job1 () =
-    readInputLines "10" |> parse |> maxVisible |> fst |> string
+let job1 () = readInputLines "10" |> parse |> maxVisible |> fst |> string
 
 let job2 () =
     readInputLines "10"

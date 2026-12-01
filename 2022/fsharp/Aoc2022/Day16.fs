@@ -4,20 +4,11 @@ open Utils
 
 let input = readInputLines "16"
 
-type Valve = {
-    Name: string
-    Rate: int
-    Open: bool
-    Valves: int array
-}
+type Valve = { Name: string; Rate: int; Open: bool; Valves: int array }
 
 type Runner = { Current: int; RemainingTime: int }
 
-type Waypoint = {
-    Runners: Runner list
-    Pressure: int
-    Targets: int list
-}
+type Waypoint = { Runners: Runner list; Pressure: int; Targets: int list }
 
 let parseLine line =
     let rx =
@@ -25,12 +16,7 @@ let parseLine line =
 
     match line with
     | Regex rx [ name; Int rate; valves ] ->
-        {
-            Name = name
-            Rate = rate
-            Open = false
-            Valves = Array.empty
-        },
+        { Name = name; Rate = rate; Open = false; Valves = Array.empty },
         valves.Split(", ")
     | _ -> failwith $"Invalid line: %s{line}"
 
@@ -46,8 +32,7 @@ let mapValveIndices (valves: _[], tunnels) =
 
         { valve with Valves = valves' })
 
-let parse lines =
-    lines |> Array.map parseLine |> Array.unzip |> mapValveIndices
+let parse lines = lines |> Array.map parseLine |> Array.unzip |> mapValveIndices
 
 let buildGraph valves =
     valves
@@ -130,12 +115,7 @@ let maxPressure numRunners totalTime lines =
         match ways with
         | [] -> result
         | waypoint :: ways ->
-            let {
-                    Runners = allRunners
-                    Pressure = p
-                    Targets = js
-                } =
-                waypoint
+            let { Runners = allRunners; Pressure = p; Targets = js } = waypoint
 
             let runners =
                 allRunners

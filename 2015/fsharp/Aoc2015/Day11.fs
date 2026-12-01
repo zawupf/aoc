@@ -25,11 +25,9 @@ let hasPairs pw =
 
 let isInvalidChar c = c = 'i' || c = 'o' || c = 'l'
 
-let hasInvalidChar pw =
-    pw |> Seq.tryFind isInvalidChar |> Option.isSome
+let hasInvalidChar pw = pw |> Seq.tryFind isInvalidChar |> Option.isSome
 
-let isValid pw =
-    hasStraight pw && hasPairs pw && (hasInvalidChar pw |> not)
+let isValid pw = hasStraight pw && hasPairs pw && (hasInvalidChar pw |> not)
 
 let increment (pw: char[]) =
     let rec loop i (pw: char[]) =
@@ -67,5 +65,4 @@ let input = readInputText "11"
 
 let job1 () = input |> nextValidPassword
 
-let job2 () =
-    input |> nextValidPassword |> nextValidPassword
+let job2 () = input |> nextValidPassword |> nextValidPassword

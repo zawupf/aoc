@@ -23,19 +23,12 @@ module Moon =
             |> Seq.map (fun group -> Int32.Parse(group.Value))
             |> Seq.toArray
 
-        {
-            pos = Pos(coords.[0], coords.[1], coords.[2])
-            vel = Vel(0, 0, 0)
-        }
+        { pos = Pos(coords.[0], coords.[1], coords.[2]); vel = Vel(0, 0, 0) }
 
     let toString moon = sprintf "Moon %A" moon
 
     let private updateVelocity moons moon =
-        let {
-                pos = Pos(x, y, z)
-                vel = Vel(vx, vy, vz)
-            } =
-            moon
+        let { pos = Pos(x, y, z); vel = Vel(vx, vy, vz) } = moon
 
         let (Vel(dx, dy, dz)) =
             moons
@@ -48,22 +41,12 @@ module Moon =
                     ))
                 (Vel(0, 0, 0))
 
-        {
-            moon with
-                vel = Vel(vx + dx, vy + dy, vz + dz)
-        }
+        { moon with vel = Vel(vx + dx, vy + dy, vz + dz) }
 
     let private updatePosition moon =
-        let {
-                pos = Pos(x, y, z)
-                vel = Vel(vx, vy, vz)
-            } =
-            moon
+        let { pos = Pos(x, y, z); vel = Vel(vx, vy, vz) } = moon
 
-        {
-            moon with
-                pos = Pos(x + vx, y + vy, z + vz)
-        }
+        { moon with pos = Pos(x + vx, y + vy, z + vz) }
 
     let rec applyGravity moons =
         seq {
@@ -79,8 +62,7 @@ module Moon =
 
     let kineticEnergy { vel = Vel(vx, vy, vz) } = (abs vx) + (abs vy) + (abs vz)
 
-    let totalEnergy moon =
-        potentialEnergy moon * kineticEnergy moon
+    let totalEnergy moon = potentialEnergy moon * kineticEnergy moon
 
     let only axis moon =
         let { pos = Pos(x, y, z) } = moon
@@ -98,8 +80,7 @@ module Moon =
     let cycleCount moons =
         (moons |> applyGravity |> Seq.skip 1 |> Seq.findIndex ((=) moons)) + 1
 
-    let totalCycleCount x y z =
-        [ x; y; z ] |> List.map int64 |> List.LCM
+    let totalCycleCount x y z = [ x; y; z ] |> List.map int64 |> List.LCM
 
 let job1 () =
     readInputLines "12"

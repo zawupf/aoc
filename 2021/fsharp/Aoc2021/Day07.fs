@@ -22,8 +22,6 @@ let findBestCrabPositionWithMinFuel =
 
 let input = "07" |> readInputText |> String.parseInts ','
 
-let job1 () =
-    input |> findBestPositionWithMinFuel |> snd |> string
+let job1 () = input |> findBestPositionWithMinFuel |> snd |> string
 
-let job2 () =
-    input |> findBestCrabPositionWithMinFuel |> snd |> string
+let job2 () = input |> findBestCrabPositionWithMinFuel |> snd |> string

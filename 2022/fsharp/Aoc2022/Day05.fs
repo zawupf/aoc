@@ -72,8 +72,6 @@ let input = readInputText "05"
 
 let stacks, moves = input |> parse
 
-let job1 () =
-    stacks |> move craneOneByOne moves |> topCrates
+let job1 () = stacks |> move craneOneByOne moves |> topCrates
 
-let job2 () =
-    stacks |> move craneAllAtOnce moves |> topCrates
+let job2 () = stacks |> move craneAllAtOnce moves |> topCrates

@@ -45,11 +45,9 @@ let countMostDangerousPoints filter lines =
             | None -> 1 |> Some
             | Some n -> n + 1 |> Some)
 
-    let addPoints map line =
-        line |> Line.points |> Seq.fold incrementPoint map
+    let addPoints map line = line |> Line.points |> Seq.fold incrementPoint map
 
-    let isDiagonal line =
-        line.P1.X <> line.P2.X && line.P1.Y <> line.P2.Y
+    let isDiagonal line = line.P1.X <> line.P2.X && line.P1.Y <> line.P2.Y
 
     lines
     |> List.map Line.ofString
@@ -64,8 +62,6 @@ let countMostDangerousPoints filter lines =
 
 let input = "05" |> readInputLines |> Seq.toList
 
-let job1 () =
-    input |> countMostDangerousPoints WithoutDiagonals |> string
+let job1 () = input |> countMostDangerousPoints WithoutDiagonals |> string
 
-let job2 () =
-    input |> countMostDangerousPoints WithDiagonals |> string
+let job2 () = input |> countMostDangerousPoints WithDiagonals |> string

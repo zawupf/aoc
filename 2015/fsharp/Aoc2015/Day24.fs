@@ -40,8 +40,6 @@ let findMinimalEntanglement n packages =
 
 let input = readInputLines "24" |> Seq.map int |> Seq.toList
 
-let job1 () =
-    input |> findMinimalEntanglement 3 |> string
+let job1 () = input |> findMinimalEntanglement 3 |> string
 
-let job2 () =
-    input |> findMinimalEntanglement 4 |> string
+let job2 () = input |> findMinimalEntanglement 4 |> string

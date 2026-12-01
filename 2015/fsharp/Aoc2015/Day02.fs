@@ -27,8 +27,6 @@ let requiredRibbon box =
 
 let input = readInputLines "02"
 
-let job1 () =
-    input |> Seq.sumBy (Box.parse >> requiredPaper) |> string
+let job1 () = input |> Seq.sumBy (Box.parse >> requiredPaper) |> string
 
-let job2 () =
-    input |> Seq.sumBy (Box.parse >> requiredRibbon) |> string
+let job2 () = input |> Seq.sumBy (Box.parse >> requiredRibbon) |> string

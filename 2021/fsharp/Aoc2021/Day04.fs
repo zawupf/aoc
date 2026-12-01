@@ -32,8 +32,7 @@ module Board =
         let rows = cells |> List.chunkBySize 5
         let colums = rows |> List.transpose
 
-        let isAllMarked cells =
-            cells |> List.forall (fun cell -> cell.Marked)
+        let isAllMarked cells = cells |> List.forall (fun cell -> cell.Marked)
 
         let bingo =
             rows |> List.exists isAllMarked || colums |> List.exists isAllMarked

@@ -39,5 +39,4 @@ let input = readInputText "03"
 
 let job1 () = input |> visitedHousesCount |> string
 
-let job2 () =
-    input |> visitedHousesWithRoboCount |> string
+let job2 () = input |> visitedHousesWithRoboCount |> string

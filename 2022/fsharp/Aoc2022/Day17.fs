@@ -38,10 +38,9 @@ type Chamber() =
             assert (array.Capacity = Chamber.CapacityBase + 10)
 
 module Shape =
-    let next shape = enum<Shape> ((int shape + 1) % 5)
+    let next shape = enum<Shape>((int shape + 1) % 5)
 
-    let seq first =
-        first |> Seq.unfold (fun shape -> Some(shape, next shape))
+    let seq first = first |> Seq.unfold (fun shape -> Some(shape, next shape))
 
     let createSprite shape : Sprite =
         match shape with

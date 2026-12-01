@@ -38,8 +38,6 @@ let countOverlappingPairs pairs =
 
 let input = readInputLines "04" |> Seq.map Range.parsePair |> Seq.toList
 
-let job1 () =
-    input |> countFullyContainedPairs |> string
+let job1 () = input |> countFullyContainedPairs |> string
 
-let job2 () =
-    input |> countOverlappingPairs |> string
+let job2 () = input |> countOverlappingPairs |> string

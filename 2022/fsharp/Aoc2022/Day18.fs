@@ -105,8 +105,7 @@ let cubes lines = lines |> List.map Cube.parse
 
 let faces cubes = cubes |> List.collect Cube.faces
 
-let totalSurface lines =
-    lines |> cubes |> faces |> Face.surfaces |> List.length
+let totalSurface lines = lines |> cubes |> faces |> Face.surfaces |> List.length
 
 let outerSurface lines =
     lines |> cubes |> Cube.fillPockets |> faces |> Face.surfaces |> List.length

@@ -27,8 +27,6 @@ let simulateFishPopulation (fishTimers: int list) =
 let input =
     "06" |> readInputText |> String.split ',' |> Array.map int |> Array.toList
 
-let job1 () =
-    input |> simulateFishPopulation |> Seq.item 80 |> string
+let job1 () = input |> simulateFishPopulation |> Seq.item 80 |> string
 
-let job2 () =
-    input |> simulateFishPopulation |> Seq.item 256 |> string
+let job2 () = input |> simulateFishPopulation |> Seq.item 256 |> string

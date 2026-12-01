@@ -29,13 +29,7 @@ let ``Day22 parse works`` () =
     Assert.Equal(14, scene.map |> Array2D.length2)
     Assert.Equal("10R5L5R10L4R5L5", scene.path)
 
-    Assert.Equal(
-        {
-            pos = { x = 9; y = 1 }
-            facing = Right
-        },
-        scene.cursor
-    )
+    Assert.Equal({ pos = { x = 9; y = 1 }; facing = Right }, scene.cursor)
 
 [<Fact>]
 let ``Day22 password works`` () =

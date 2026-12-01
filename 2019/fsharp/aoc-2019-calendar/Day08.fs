@@ -17,8 +17,7 @@ let private checksum image =
     |> Seq.map (fun layer ->
         let ps = layer |> pixelStats
 
-        let count char =
-            ps |> Map.tryFind char |> Option.defaultValue 0
+        let count char = ps |> Map.tryFind char |> Option.defaultValue 0
 
         let count0 = count '0'
         let count1 = count '1'
@@ -51,8 +50,6 @@ let render width image =
     |> join
 
 
-let job1 () =
-    readInputText "08" |> parseImage 25 6 |> checksum |> string
+let job1 () = readInputText "08" |> parseImage 25 6 |> checksum |> string
 
-let job2 () =
-    readInputText "08" |> parseImage 25 6 |> render 25
+let job2 () = readInputText "08" |> parseImage 25 6 |> render 25

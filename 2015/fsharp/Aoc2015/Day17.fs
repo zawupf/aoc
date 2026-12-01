@@ -38,8 +38,6 @@ let countMinimalCombinations store sizes =
 
 let input = readInputLines "17" |> List.ofSeq |> List.map int
 
-let job1 () =
-    input |> countCombinations 150 |> string
+let job1 () = input |> countCombinations 150 |> string
 
-let job2 () =
-    input |> countMinimalCombinations 150 |> string
+let job2 () = input |> countMinimalCombinations 150 |> string

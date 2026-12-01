@@ -38,8 +38,7 @@ let countVisibleTrees (grid: Grid) =
         |> handle row (fun i -> rowIndex, i)
         |> handle (row |> Array.rev) (fun i -> rowIndex, w - 1 - i)
 
-    let handleRows set =
-        [ 1 .. h - 2 ] |> List.fold handleRow set
+    let handleRows set = [ 1 .. h - 2 ] |> List.fold handleRow set
 
     let handleCol set colIndex =
         let col = grid[*, colIndex]
@@ -48,8 +47,7 @@ let countVisibleTrees (grid: Grid) =
         |> handle col (fun i -> i, colIndex)
         |> handle (col |> Array.rev) (fun i -> h - 1 - i, colIndex)
 
-    let handleCols set =
-        [ 1 .. w - 2 ] |> List.fold handleCol set
+    let handleCols set = [ 1 .. w - 2 ] |> List.fold handleCol set
 
     seq {
         for col in 0 .. w - 1 -> (0, col)

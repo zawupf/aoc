@@ -2,22 +2,13 @@ module Day21
 
 open Utils
 
-type Item = {
-    Name: string
-    Cost: int
-    Damage: int
-    Armor: int
-}
+type Item = { Name: string; Cost: int; Damage: int; Armor: int }
 
 type Weapon = Item
 type Armor = Item
 type Ring = Item
 
-type Shop = {
-    Weapons: Weapon list
-    Armor: Armor list
-    Rings: Ring list
-}
+type Shop = { Weapons: Weapon list; Armor: Armor list; Rings: Ring list }
 
 module Shop =
     let equipments shop =
@@ -123,10 +114,7 @@ module Player =
     let takeDamageFrom (enemy: Player) (player: Player) =
         let damage = max 1 (enemy.Damage - player.Armor)
 
-        {
-            player with
-                HitPoints = player.HitPoints - damage
-        }
+        { player with HitPoints = player.HitPoints - damage }
 
     let isWinningAgainst (enemy: Player) (player: Player) =
         let hitCount (attacker: Player) (defender: Player) =
@@ -210,8 +198,6 @@ let parseBoss (lines: string[]) =
 
 let boss = readInputLines "21" |> Seq.toArray |> parseBoss
 
-let job1 () =
-    shop |> cheapestWinningEquipmentCost boss |> string
+let job1 () = shop |> cheapestWinningEquipmentCost boss |> string
 
-let job2 () =
-    shop |> mostExpensiveLoosingEquipmentCost boss |> string
+let job2 () = shop |> mostExpensiveLoosingEquipmentCost boss |> string

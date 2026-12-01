@@ -30,7 +30,7 @@ let findRoot map =
 
 let fixWeight map =
     let resolve name = map |> Map.find name
-    let getTotalWeight = useCache<string, int> ()
+    let getTotalWeight = useCache<string, int>()
 
     let rec totalWeight program =
         getTotalWeight program.Name

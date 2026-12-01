@@ -39,8 +39,7 @@ module Snafu =
 
 let input = readInputLines "25"
 
-let job1 () =
-    input |> Seq.sumBy Snafu.toInt |> Snafu.ofInt
+let job1 () = input |> Seq.sumBy Snafu.toInt |> Snafu.ofInt
 
 let job2 () =
     // input |> String.join "" |> string

@@ -61,8 +61,6 @@ let insertMe map =
 
 let input = readInputLines "13"
 
-let job1 () =
-    input |> parse |> maxTotalHappiness |> string
+let job1 () = input |> parse |> maxTotalHappiness |> string
 
-let job2 () =
-    input |> parse |> insertMe |> maxTotalHappiness |> string
+let job2 () = input |> parse |> insertMe |> maxTotalHappiness |> string

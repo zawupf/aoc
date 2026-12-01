@@ -47,8 +47,7 @@ let isReallyMatching (_, compounds) =
             | "goldfish" -> (<)
             | _ -> (=))
 
-let findRealSue sues =
-    sues |> List.find isReallyMatching |> fst
+let findRealSue sues = sues |> List.find isReallyMatching |> fst
 
 let input = readInputLines "16" |> List.ofSeq |> List.map parseSue
 

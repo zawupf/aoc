@@ -164,7 +164,6 @@ let guessNumber exprMap =
 
 let input = readInputLines "21"
 
-let job1 () =
-    input |> parse |> eval "root" |> fst |> string
+let job1 () = input |> parse |> eval "root" |> fst |> string
 
 let job2 () = input |> parse |> guessNumber |> string

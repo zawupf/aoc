@@ -8,8 +8,7 @@ let private floorFolder floor =
     | ')' -> floor - 1
     | _ -> floor
 
-let floor (input: string) =
-    input.ToCharArray() |> Array.fold floorFolder 0
+let floor (input: string) = input.ToCharArray() |> Array.fold floorFolder 0
 
 let enterBasementPosition (input: string) =
     input.ToCharArray()
@@ -21,5 +20,4 @@ let input = readInputText "01"
 
 let job1 () = input |> floor |> string
 
-let job2 () =
-    input |> enterBasementPosition |> string
+let job2 () = input |> enterBasementPosition |> string

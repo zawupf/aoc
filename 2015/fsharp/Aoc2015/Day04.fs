@@ -19,8 +19,6 @@ let findLowestNumberWithPrefix (prefix: string) secret =
 
 let input = readInputText "04"
 
-let job1 () =
-    input |> findLowestNumberWithPrefix "00000" |> string
+let job1 () = input |> findLowestNumberWithPrefix "00000" |> string
 
-let job2 () =
-    input |> findLowestNumberWithPrefix "000000" |> string
+let job2 () = input |> findLowestNumberWithPrefix "000000" |> string

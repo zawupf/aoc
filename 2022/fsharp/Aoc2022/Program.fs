@@ -411,6 +411,6 @@ let main argv =
         run 24 Day24.job1 Day24.job2
         run 25 Day25.job1 Day25.job2
     | [| "-b"; day; part |] -> Bench.bench day part
-    | _ -> argv |> Seq.iter (fun arg -> runDay.[(arg |> int) - 1] ())
+    | _ -> argv |> Seq.iter (fun arg -> runDay.[(arg |> int) - 1]())
 
     0

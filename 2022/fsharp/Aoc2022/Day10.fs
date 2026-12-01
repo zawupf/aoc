@@ -30,18 +30,13 @@ let render cycles =
         let index = i % 40
         let spriteLeft, spriteRight = (signal - 1, signal + 1)
 
-        if index >= spriteLeft && index <= spriteRight then
-            '#'
-        else
-            '.')
+        if index >= spriteLeft && index <= spriteRight then '#' else '.')
     |> Seq.chunkBySize 40
     |> Seq.map String.ofChars
     |> Seq.toArray
 
 let input = readInputLines "10"
 
-let job1 () =
-    input |> cycles |> signalStrengthSum |> string
+let job1 () = input |> cycles |> signalStrengthSum |> string
 
-let job2 () =
-    sprintf "\n%s" (input |> cycles |> render |> String.join "\n")
+let job2 () = sprintf "\n%s" (input |> cycles |> render |> String.join "\n")

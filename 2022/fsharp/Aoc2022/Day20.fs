@@ -11,8 +11,7 @@ let parse (lines: string seq) =
 let indexById nodeId data =
     data |> Array.findIndex (fun (nodeId', _) -> nodeId = nodeId')
 
-let indexByValue v data =
-    data |> Array.findIndex (fun (_, value) -> v = value)
+let indexByValue v data = data |> Array.findIndex (fun (_, value) -> v = value)
 
 let valueAt i data = data |> Array.item (i % data.Length)
 
@@ -64,13 +63,10 @@ let groveCoordinates key n data =
     ]
     |> List.map snd
 
-let groveCoordinatesSum key n data =
-    data |> groveCoordinates key n |> List.sum
+let groveCoordinatesSum key n data = data |> groveCoordinates key n |> List.sum
 
 let input = readInputLines "20"
 
-let job1 () =
-    input |> parse |> groveCoordinatesSum 1L 1 |> string
+let job1 () = input |> parse |> groveCoordinatesSum 1L 1 |> string
 
-let job2 () =
-    input |> parse |> groveCoordinatesSum 811589153L 10 |> string
+let job2 () = input |> parse |> groveCoordinatesSum 811589153L 10 |> string

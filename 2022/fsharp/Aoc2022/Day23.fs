@@ -131,5 +131,4 @@ let input = readInputLines "23"
 let job1 () =
     input |> parse |> rounds |> Seq.item 10 |> countEmptyTiles |> string
 
-let job2 () =
-    input |> parse |> rounds |> Seq.length |> string
+let job2 () = input |> parse |> rounds |> Seq.length |> string

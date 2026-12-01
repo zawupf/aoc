@@ -26,10 +26,7 @@ module Grid =
         |> String.join "\n"
 
     let item index { Data = data } =
-        if index >= 0 && index < data.Length then
-            data.[index]
-        else
-            0
+        if index >= 0 && index < data.Length then data.[index] else 0
 
     let countAdjacentLights i grid =
         let { Size = size } = grid
@@ -65,11 +62,7 @@ module Grid =
             | 0, 3 -> 1
             | _, _ -> 0
 
-        {
-            grid with
-                Data = grid.Data |> Array.mapi nextState
-        }
-        |> overrides
+        { grid with Data = grid.Data |> Array.mapi nextState } |> overrides
 
 let grids overrides init =
     Seq.unfold (fun grid -> Some(grid, Grid.next overrides grid)) init

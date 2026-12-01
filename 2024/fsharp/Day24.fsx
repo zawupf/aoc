@@ -77,7 +77,7 @@ let parse input =
     | _ -> failwith "Invalid input"
 
 let evaluate circuit =
-    let getWireValue = Utils.useCache<Wire, uint64> ()
+    let getWireValue = Utils.useCache<Wire, uint64>()
 
     let rec eval wire =
         getWireValue wire
@@ -104,10 +104,8 @@ let isInvalidGate circuit gate =
     let isZOutput = gate.Output |> isZWire
 
     let isLastZBit =
-        gate.Output = (circuit.Gates
-                       |> Map.keys
-                       |> Seq.filter isZWire
-                       |> Seq.max)
+        gate.Output =
+            (circuit.Gates |> Map.keys |> Seq.filter isZWire |> Seq.max)
 
     let isXYInput = gate.Inputs |> Array.forall isXYWire
 

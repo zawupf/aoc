@@ -37,8 +37,7 @@ let ``Day18 surface works`` () =
     Assert.Equal(64, input2 |> totalSurface)
 
 [<Fact>]
-let ``Day18 outerSurface works`` () =
-    Assert.Equal(58, input2 |> outerSurface)
+let ``Day18 outerSurface works`` () = Assert.Equal(58, input2 |> outerSurface)
 
 [<Fact>]
 let ``Day18 Stars`` () =

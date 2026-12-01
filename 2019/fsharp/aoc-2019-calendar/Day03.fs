@@ -65,8 +65,6 @@ let minSignalDelay lines =
     |> Seq.map (fun pt -> wires |> Seq.sumBy (countSteps pt))
     |> Seq.min
 
-let job1 () =
-    readInputLines "03" |> minDistance |> string
+let job1 () = readInputLines "03" |> minDistance |> string
 
-let job2 () =
-    readInputLines "03" |> minSignalDelay |> string
+let job2 () = readInputLines "03" |> minSignalDelay |> string

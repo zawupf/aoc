@@ -72,8 +72,7 @@ let completionScore line =
             score * 5L + points)
         0L
 
-let totalSyntaxErrorScore lines =
-    lines |> List.map syntaxErrorScore |> List.sum
+let totalSyntaxErrorScore lines = lines |> List.map syntaxErrorScore |> List.sum
 
 let middleCompletion lines =
     let scores =
@@ -86,7 +85,6 @@ let middleCompletion lines =
 
 let input = "10" |> readInputLines |> Seq.toList
 
-let job1 () =
-    input |> totalSyntaxErrorScore |> string
+let job1 () = input |> totalSyntaxErrorScore |> string
 
 let job2 () = input |> middleCompletion |> string

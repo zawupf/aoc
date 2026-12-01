@@ -13,7 +13,7 @@ let (|SplitEven|_|) value =
     | Odd -> None
 
 let count blinks stone =
-    let getStoneBlinks = Utils.useCache<int64 * int, int64> ()
+    let getStoneBlinks = Utils.useCache<int64 * int, int64>()
 
     let rec loop blinks stone =
         match blinks with

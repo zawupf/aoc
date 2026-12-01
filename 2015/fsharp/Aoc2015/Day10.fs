@@ -29,8 +29,6 @@ let play init =
 
 let input = readInputText "10"
 
-let job1 () =
-    input |> play |> Seq.item 40 |> String.length |> string
+let job1 () = input |> play |> Seq.item 40 |> String.length |> string
 
-let job2 () =
-    input |> play |> Seq.item 50 |> String.length |> string
+let job2 () = input |> play |> Seq.item 50 |> String.length |> string

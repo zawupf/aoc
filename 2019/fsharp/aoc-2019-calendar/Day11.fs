@@ -54,10 +54,7 @@ module Robot =
     let paint state =
         let color = state.brain.output.Dequeue() |> Color.ofLong
 
-        {
-            state with
-                grid = state.grid.Add(state.position, color)
-        }
+        { state with grid = state.grid.Add(state.position, color) }
 
     let move state =
         let turn = state.brain.output.Dequeue() |> Turn.ofLong
@@ -86,11 +83,7 @@ module Robot =
             | Left -> x - 1, y
             | Right -> x + 1, y
 
-        {
-            state with
-                position = position
-                face = face
-        }
+        { state with position = position; face = face }
 
     let work = paint >> move
 
@@ -98,10 +91,7 @@ module Robot =
         state.grid
         |> Map.tryFind state.position
         |> Option.defaultWith (fun () ->
-            if state.grid |> Map.isEmpty then
-                state.startColor
-            else
-                Black)
+            if state.grid |> Map.isEmpty then state.startColor else Black)
 
     let boot startColor source = {
         position = (0, 0)

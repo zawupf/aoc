@@ -117,8 +117,7 @@ let monkeyBusiness mode rounds (monkeys: Monkey[]) =
 
 let input = readInputText "11"
 
-let job1 () =
-    input |> Monkey.parseMany |> monkeyBusiness WithDiv 20 |> string
+let job1 () = input |> Monkey.parseMany |> monkeyBusiness WithDiv 20 |> string
 
 let job2 () =
     input |> Monkey.parseMany |> monkeyBusiness WithoutDiv 10000 |> string

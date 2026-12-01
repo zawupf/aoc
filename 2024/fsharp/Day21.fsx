@@ -65,7 +65,7 @@ let keyMap =
     ]
 
 let countKeys n keys =
-    let getPairCountPerLevel = Utils.useCache<int * (char * char), int64> ()
+    let getPairCountPerLevel = Utils.useCache<int * (char * char), int64>()
 
     let rec loop n keys =
         if n = 0 then

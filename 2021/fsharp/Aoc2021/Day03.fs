@@ -53,10 +53,7 @@ module PowerConsumtionRate =
 
         { Gamma = gamma; Epsilon = epsilon }
 
-type LifeSupportRate = {
-    OxygenGenerator: int
-    CO2Scrubber: int
-}
+type LifeSupportRate = { OxygenGenerator: int; CO2Scrubber: int }
 
 module LifeSupportRate =
     let result (rate: LifeSupportRate) = rate.OxygenGenerator * rate.CO2Scrubber

@@ -49,12 +49,7 @@ module Types =
 
     module Player =
         let dump player =
-            let {
-                    Name = name
-                    HitPoints = hp
-                    Armor = armor
-                    Mana = mana
-                } =
+            let { Name = name; HitPoints = hp; Armor = armor; Mana = mana } =
                 player
 
             match name with
@@ -70,10 +65,7 @@ module Types =
             | Hard ->
                 match player.Name with
                 | "Boss" -> player
-                | _ -> {
-                    player with
-                        HitPoints = player.HitPoints - 1
-                  }
+                | _ -> { player with HitPoints = player.HitPoints - 1 }
 
         let handleEffects player =
             let remove effect player =
@@ -153,10 +145,7 @@ module Types =
                                 Mana = player.Mana - 53
                                 TotalManaSpent = player.TotalManaSpent + 53
                         },
-                        {
-                            enemy with
-                                HitPoints = max 0 (enemy.HitPoints - 4)
-                        }
+                        { enemy with HitPoints = max 0 (enemy.HitPoints - 4) }
                     | Drain ->
                         {
                             player with
@@ -164,10 +153,7 @@ module Types =
                                 TotalManaSpent = player.TotalManaSpent + 73
                                 HitPoints = player.HitPoints + 2
                         },
-                        {
-                            enemy with
-                                HitPoints = max 0 (enemy.HitPoints - 2)
-                        }
+                        { enemy with HitPoints = max 0 (enemy.HitPoints - 2) }
                     | Spell.Shield ->
                         {
                             player with
@@ -183,10 +169,7 @@ module Types =
                                 Mana = player.Mana - 173
                                 TotalManaSpent = player.TotalManaSpent + 173
                         },
-                        {
-                            enemy with
-                                Effects = Poison(6) :: enemy.Effects
-                        }
+                        { enemy with Effects = Poison(6) :: enemy.Effects }
                     | Spell.Recharge ->
                         {
                             player with
@@ -209,10 +192,7 @@ module Types =
                 let damage = max 1 (player.Damage - enemy.Armor)
 
                 player,
-                {
-                    enemy with
-                        HitPoints = max 0 (enemy.HitPoints - damage)
-                }
+                { enemy with HitPoints = max 0 (enemy.HitPoints - damage) }
 
     type Game = { Players: Player * Player }
 
@@ -342,8 +322,6 @@ let player = {
     Effects = []
 }
 
-let job1 () =
-    { Players = player, boss } |> play Easy |> string
+let job1 () = { Players = player, boss } |> play Easy |> string
 
-let job2 () =
-    { Players = player, boss } |> play Hard |> string
+let job2 () = { Players = player, boss } |> play Hard |> string

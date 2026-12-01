@@ -66,5 +66,4 @@ let input = readInputLines "09"
 
 let job1 () = input |> countTailPositions 2 |> string
 
-let job2 () =
-    input |> countTailPositions 10 |> string
+let job2 () = input |> countTailPositions 10 |> string

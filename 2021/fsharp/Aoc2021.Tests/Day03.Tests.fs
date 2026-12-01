@@ -27,10 +27,7 @@ let ``Day03 power consumption works`` () =
 [<Fact>]
 let ``Day03 life support works`` () =
     Assert.Equal(
-        {
-            OxygenGenerator = 23
-            CO2Scrubber = 10
-        },
+        { OxygenGenerator = 23; CO2Scrubber = 10 },
         report |> LifeSupportRate.ofReport
     )
 

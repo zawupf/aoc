@@ -16,8 +16,6 @@ let countCharsForStartOfMessageMarker = countCharsForStartOfMarker 14
 
 let input = readInputText "06"
 
-let job1 () =
-    input |> countCharsForStartOfPacketMarker |> string
+let job1 () = input |> countCharsForStartOfPacketMarker |> string
 
-let job2 () =
-    input |> countCharsForStartOfMessageMarker |> string
+let job2 () = input |> countCharsForStartOfMessageMarker |> string

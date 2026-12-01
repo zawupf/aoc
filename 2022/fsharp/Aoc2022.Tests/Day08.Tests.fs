@@ -22,8 +22,7 @@ let ``Day08 countVisibleTrees works`` () =
     Assert.Equal(21, input |> countVisibleTrees)
 
 [<Fact>]
-let ``Day08 maxScenicScore works`` () =
-    Assert.Equal(8, input |> maxScenicScore)
+let ``Day08 maxScenicScore works`` () = Assert.Equal(8, input |> maxScenicScore)
 
 [<Fact>]
 let ``Day08 Stars`` () =

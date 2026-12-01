@@ -39,8 +39,6 @@ let removeRed (input: string) =
 
 let input = readInputText "12"
 
-let job1 () =
-    input |> findNumbers |> Seq.sum |> string
+let job1 () = input |> findNumbers |> Seq.sum |> string
 
-let job2 () =
-    input |> removeRed |> findNumbers |> Seq.sum |> string
+let job2 () = input |> removeRed |> findNumbers |> Seq.sum |> string

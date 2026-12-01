@@ -13,8 +13,7 @@ open Day10
 let ``Day10 look and say`` look say = Assert.Equal(say, look |> lookAndSay)
 
 [<Fact>]
-let ``Day10 play works`` () =
-    Assert.Equal("312211", "1" |> play |> Seq.item 5)
+let ``Day10 play works`` () = Assert.Equal("312211", "1" |> play |> Seq.item 5)
 
 [<Fact>]
 let ``Day10 Stars`` () =

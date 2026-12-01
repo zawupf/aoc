@@ -4,11 +4,7 @@ open Utils
 
 type Pos = int * int
 
-type Area = {
-    current: Pos
-    destination: Pos
-    grid: int[,]
-}
+type Area = { current: Pos; destination: Pos; grid: int[,] }
 
 module Area =
     let parse input =
@@ -32,11 +28,7 @@ module Area =
                     | c -> failwith $"Invalid input: %c{c}"))
             |> array2D
 
-        {
-            current = current
-            destination = destination
-            grid = grid
-        }
+        { current = current; destination = destination; grid = grid }
 
     let isValidPos (x, y) area =
         x >= 0
@@ -115,9 +107,7 @@ module Area =
 
 let input = readInputLines "12"
 
-let job1 () =
-    input |> Area.parse |> Area.findShortestPath |> string
+let job1 () = input |> Area.parse |> Area.findShortestPath |> string
 
 
-let job2 () =
-    input |> Area.parse |> Area.findShortestGlobalPath |> string
+let job2 () = input |> Area.parse |> Area.findShortestGlobalPath |> string

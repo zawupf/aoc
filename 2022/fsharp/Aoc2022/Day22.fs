@@ -26,11 +26,7 @@ let (|Turn|_|) (s: string) =
 type Pos = { x: int; y: int }
 type Cursor = { pos: Pos; facing: Facing }
 
-type Scene = {
-    map: Tile[,]
-    cursor: Cursor
-    path: string
-}
+type Scene = { map: Tile[,]; cursor: Cursor; path: string }
 
 module Tile =
     let toChar =
@@ -101,10 +97,7 @@ module Scene =
                     for y in 1 .. height - 2 do
                         for x in 1 .. width - 2 do
                             if map[x, y] = Open then
-                                yield {
-                                    pos = { x = x; y = y }
-                                    facing = Right
-                                }
+                                yield { pos = { x = x; y = y }; facing = Right }
                 ]
                 |> List.head
 
@@ -114,11 +107,7 @@ module Scene =
         let map, cursor = parseMap lines[.. lines.Length - 3]
         let path = lines |> Array.last |> String.trim
 
-        {
-            map = map
-            cursor = cursor
-            path = path
-        }
+        { map = map; cursor = cursor; path = path }
 
     let dump scene =
         let width = Array2D.length1 scene.map
@@ -146,22 +135,10 @@ module Scene =
 
         let c =
             match cursor.facing with
-            | Right -> {
-                cursor with
-                    pos = { pos with x = pos.x + 1 }
-              }
-            | Down -> {
-                cursor with
-                    pos = { pos with y = pos.y + 1 }
-              }
-            | Left -> {
-                cursor with
-                    pos = { pos with x = pos.x - 1 }
-              }
-            | Up -> {
-                cursor with
-                    pos = { pos with y = pos.y - 1 }
-              }
+            | Right -> { cursor with pos = { pos with x = pos.x + 1 } }
+            | Down -> { cursor with pos = { pos with y = pos.y + 1 } }
+            | Left -> { cursor with pos = { pos with x = pos.x - 1 } }
+            | Up -> { cursor with pos = { pos with y = pos.y - 1 } }
 
         match map[c.pos.x, c.pos.y] with
         | Open -> c
@@ -206,11 +183,7 @@ module Scene =
     let walk scene =
         let rec loop path cursor map =
             match path with
-            | "" -> {
-                map = map
-                cursor = cursor
-                path = path
-              }
+            | "" -> { map = map; cursor = cursor; path = path }
             | Regex @"^(\d+)(.*?)$" [ Int steps; path ] ->
                 let cursor = goForward steps cursor map
                 loop path cursor map
@@ -219,19 +192,13 @@ module Scene =
                 loop path cursor map
             | _ -> failwithf "Invalid path: %s" path
 
-        let {
-                map = map
-                cursor = cursor
-                path = path
-            } =
-            scene
+        let { map = map; cursor = cursor; path = path } = scene
 
         loop path cursor map
 
 let input = readInputExact "22"
 
-let job1 () =
-    input |> Scene.parse |> Scene.walk |> Scene.password |> string
+let job1 () = input |> Scene.parse |> Scene.walk |> Scene.password |> string
 
 let job2 () =
     // input |> String.join "" |> string

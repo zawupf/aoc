@@ -14,8 +14,7 @@ let input = [
 let ``Day09 riskLevelSum works`` () = Assert.Equal(15, input |> riskLevelSum)
 
 [<Fact>]
-let ``Day09 basinProduct works`` () =
-    Assert.Equal(1134, input |> basinProduct)
+let ``Day09 basinProduct works`` () = Assert.Equal(1134, input |> basinProduct)
 
 [<Fact>]
 let ``Day09 Stars`` () =

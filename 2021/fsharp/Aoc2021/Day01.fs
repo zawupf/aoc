@@ -16,8 +16,6 @@ let countIncreasedSeaDepthWindows = smartCompareCount 3
 
 let input = readInputLines "01" |> List.ofSeq |> List.map int
 
-let job1 () =
-    input |> countIncreasedSeaDepths |> string
+let job1 () = input |> countIncreasedSeaDepths |> string
 
-let job2 () =
-    input |> countIncreasedSeaDepthWindows |> string
+let job2 () = input |> countIncreasedSeaDepthWindows |> string

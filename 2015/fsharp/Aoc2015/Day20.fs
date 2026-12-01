@@ -26,8 +26,6 @@ let findFirstHouseWithAtLeast counting limit =
 
 let input = readInputText "20" |> int
 
-let job1 () =
-    input |> findFirstHouseWithAtLeast presentCount1 |> string
+let job1 () = input |> findFirstHouseWithAtLeast presentCount1 |> string
 
-let job2 () =
-    input |> findFirstHouseWithAtLeast presentCount2 |> string
+let job2 () = input |> findFirstHouseWithAtLeast presentCount2 |> string

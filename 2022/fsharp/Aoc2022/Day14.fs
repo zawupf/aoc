@@ -103,8 +103,6 @@ let simulate grid =
 
 let input = readInputLines "14"
 
-let job1 () =
-    input |> parse Part1 |> simulate |> string
+let job1 () = input |> parse Part1 |> simulate |> string
 
-let job2 () =
-    input |> parse Part2 |> simulate |> string
+let job2 () = input |> parse Part2 |> simulate |> string

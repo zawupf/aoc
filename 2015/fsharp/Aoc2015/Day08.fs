@@ -41,8 +41,6 @@ let encodeOverhead literal =
 
 let input = readInputLines "08"
 
-let job1 () =
-    input |> Seq.sumBy decodeOverhead |> string
+let job1 () = input |> Seq.sumBy decodeOverhead |> string
 
-let job2 () =
-    input |> Seq.sumBy encodeOverhead |> string
+let job2 () = input |> Seq.sumBy encodeOverhead |> string

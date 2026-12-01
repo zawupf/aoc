@@ -23,8 +23,6 @@ let findTop3Calories cals =
 
 let input = readInputLines "01" |> Array.toList
 
-let job1 () =
-    input |> parse |> findMostCalories |> string
+let job1 () = input |> parse |> findMostCalories |> string
 
-let job2 () =
-    input |> parse |> findTop3Calories |> string
+let job2 () = input |> parse |> findTop3Calories |> string

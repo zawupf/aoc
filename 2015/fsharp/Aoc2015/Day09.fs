@@ -50,8 +50,6 @@ let routes roads =
 
 let input = readInputLines "09"
 
-let job1 () =
-    input |> parseRoads |> routes |> Seq.minBy snd |> snd |> string
+let job1 () = input |> parseRoads |> routes |> Seq.minBy snd |> snd |> string
 
-let job2 () =
-    input |> parseRoads |> routes |> Seq.maxBy snd |> snd |> string
+let job2 () = input |> parseRoads |> routes |> Seq.maxBy snd |> snd |> string

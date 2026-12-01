@@ -24,12 +24,7 @@ module Signal =
     let countSenderAndBeaconsInRow y signals =
         signals
         |> Array.fold
-            (fun
-                xs
-                {
-                    Sensor = (x', y')
-                    Beacon = (x'', y'')
-                } ->
+            (fun xs { Sensor = (x', y'); Beacon = (x'', y'') } ->
                 xs
                 |> if y = y' then Set.add x' else id
                 |> if y = y'' then Set.add x'' else id)
@@ -107,5 +102,4 @@ let input = readInputLines "15"
 let job1 () =
     input |> Signal.parseMany |> Signal.countNonEmptyInRow 2000000 |> string
 
-let job2 () =
-    input |> Signal.parseMany |> Signal.findTuningFrequency |> string
+let job2 () = input |> Signal.parseMany |> Signal.findTuningFrequency |> string

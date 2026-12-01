@@ -84,8 +84,7 @@ let private opcode context =
     | 99L -> Opcode.Halt
     | _ -> failwithf "Invalid opcode %d" _opcode
 
-let private modes context =
-    (readMemory context.position context) / 100L
+let private modes context = (readMemory context.position context) / 100L
 
 let private mode index modes =
     let pow (a: int64) (x: int) =
@@ -155,11 +154,9 @@ let private jump pred context =
 
     None
 
-let private jumpIfTrue context =
-    jump ((readParameter context 0) <> 0L) context
+let private jumpIfTrue context = jump ((readParameter context 0) <> 0L) context
 
-let private jumpIfFalse context =
-    jump ((readParameter context 0) = 0L) context
+let private jumpIfFalse context = jump ((readParameter context 0) = 0L) context
 
 let private lessThan context =
     let par = readParameter context
@@ -221,10 +218,7 @@ let rec runSilent context =
     | Output _ -> runSilent context
 
 let patch context noun verb =
-    let ctx = {
-        context with
-            memory = context.memory |> Array.map id
-    }
+    let ctx = { context with memory = context.memory |> Array.map id }
 
     ctx.memory.[1] <- noun
     ctx.memory.[2] <- verb
