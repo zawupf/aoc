@@ -1,7 +1,8 @@
 const std = @import("std");
 const Allocator = std.mem.Allocator;
 
-// const day01 = @import("day01");
+const day01 = @import("day01");
+
 // const day02 = @import("day02");
 // const day03 = @import("day03");
 // const day04 = @import("day04");
@@ -26,8 +27,7 @@ pub fn main(init: std.process.Init) !void {
 
     const timer = std.Io.Timestamp.now(io, .awake);
 
-    _ = gpa;
-    // try run(day01, gpa, io);
+    try run(day01, gpa, io);
     // try run(day02, gpa, io);
     // try run(day03, gpa, io);
     // try run(day04, gpa, io);
