@@ -1,11 +1,11 @@
 const std = @import("std");
 const Allocator = std.mem.Allocator;
 
-pub fn inputPath(comptime day: *const [2:0]u8) []const u8 {
+pub fn inputPath(comptime day: *const [2]u8) []const u8 {
     return "../_inputs/Day" ++ day ++ ".txt";
 }
 
-pub fn readInput(comptime day: *const [2:0]u8, gpa: Allocator, io: std.Io) ![]u8 {
+pub fn readInput(comptime day: *const [2]u8, gpa: Allocator, io: std.Io) ![]u8 {
     return std.Io.Dir.cwd().readFileAlloc(io, inputPath(day), gpa, .unlimited);
 }
 
@@ -369,7 +369,7 @@ pub fn Grid(T: type, P: type) type {
 }
 
 pub fn DayInfo(
-    comptime day_: *const [2:0]u8,
+    comptime day_: *const [2]u8,
     comptime T1: type,
     comptime T2: type,
     comptime solution1_: ?T1,

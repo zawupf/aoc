@@ -15,13 +15,18 @@ pub fn part2(input: []const u8, gpa: Allocator) !Day.Result2 {
     return 0;
 }
 
-pub const Day = aoc.DayInfo("00", u32, u32, null, null, @This(), &.{.{
+pub const Day = aoc.DayInfo(dayId(), u32, u32, null, null, @This(), &.{.{
     .expected1 = null,
     .expected2 = null,
     .input =
     \\
     ,
 }});
+
+fn dayId() *const [2]u8 {
+    const src = @src();
+    return src.file[3..5];
+}
 
 test "samples 1" {
     try Day.testPart1Samples();
