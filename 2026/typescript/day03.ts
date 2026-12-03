@@ -2,24 +2,29 @@ import { type DayModule, type SolutionFactory } from './types'
 import * as utils from './utils'
 
 export const part1: Part = input => () => {
-    const [width, height] = [input[0]!.length, input.length]
+    utils.assert(
+        input[0]?.length === input.length,
+        'Invalid input. Expected a sqaure',
+    )
 
     const isTree = (x: number, y: number) => input[y]?.[x] === '#'
 
-    const isSquare = (x: number, y: number, d: number) =>
-        isTree(x, y) &&
-        isTree(x + d, y) &&
-        isTree(x, y + d) &&
-        isTree(x + d, y + d)
+    const scanTrees = (y: number) =>
+        input[y]!.split('')
+            .map((c, x) => (c === '#' ? [x, y] : null))
+            .filter(Boolean) as [number, number][]
 
     let count = 0
-    for (let y = 0; y < height - 1; ++y) {
-        for (let x = 0; x < width - 1; ++x) {
-            if (!isTree(x, y)) continue
+    for (let y = 0; y < input.length - 1; ++y) {
+        const trees = scanTrees(y)
 
-            const max_d = utils.min(height - y - 1, width - x - 1)
-            for (let d = 1; d <= max_d; ++d) {
-                if (isSquare(x, y, d)) count += 1
+        for (let i = 0; i < trees.length - 1; ++i) {
+            const [x1, y1] = trees[i]!
+            for (let j = i + 1; j < trees.length; ++j) {
+                const [x2, y2] = trees[j]!
+                const dx = x2 - x1
+
+                if (isTree(x1, y1 + dx) && isTree(x2, y2 + dx)) count += 1
             }
         }
     }
@@ -27,51 +32,45 @@ export const part1: Part = input => () => {
 }
 
 export const part2: Part = input => () => {
-    const [width, height] = [input[0]!.length, input.length]
+    utils.assert(
+        input[0]?.length === input.length,
+        'Invalid input. Expected a sqaure',
+    )
 
     const isTree = (x: number, y: number) => input[y]?.[x] === '#'
 
-    const isSquare = (x: number, y: number, dx: number, dy: number) =>
-        isTree(x, y) &&
-        isTree(x + dx, y + dy) &&
-        isTree(x - dy, y + dx) &&
-        isTree(x + dx - dy, y + dx + dy)
+    const trees = input.flatMap(
+        (line, y) =>
+            line
+                .split('')
+                .map((c, x) => (c === '#' ? [x, y] : null))
+                .filter(Boolean) as [number, number][],
+    )
 
-    const key = (x: number, y: number, dx: number, dy: number) => {
-        const corners = [
-            [x, y],
-            [x + dx, y + dy],
-            [x - dy, y + dx],
-            [x + dx - dy, y + dx + dy],
-        ]
-        corners.sort(([x1, y1], [x2, y2]) => {
-            if (x1! < x2!) return -1
-            if (x1! > x2!) return 1
-            if (y1! < y2!) return -1
-            if (y1! > y2!) return 1
-            return 0
-        })
-        return JSON.stringify(corners)
-    }
+    let count = 0
+    for (let i = 0; i < trees.length - 1; ++i) {
+        const t1 = trees[i]!
+        const [x1, y1] = t1
+        for (let j = i + 1; j < trees.length; ++j) {
+            const t2 = trees[j]!
+            const [x2, y2] = t2
 
-    const squares = new Set()
-    for (let y = 0; y < height - 1; ++y) {
-        for (let x = 0; x < width - 1; ++x) {
-            if (!isTree(x, y)) continue
+            const dx = x2 - x1
+            const dy = y2 - y1
+            const sdx = Math.sign(dx)
+            const sdy = Math.sign(dy)
 
-            const max_d = utils.min(height - y - 1, width - x - 1) * 2
-            for (let d = 1; d <= max_d; ++d) {
-                if (isSquare(x, y, d, 0)) squares.add(key(x, y, d, 0))
-                for (let o = 1; o < d; ++o) {
-                    if (isSquare(x, y, d - o, o))
-                        squares.add(key(x, y, d - o, o))
-                    if (isSquare(x, y, d - o, -o))
-                        squares.add(key(x, y, d - o, -o))
-                }
-            }
+            if (
+                (sdx === 1 &&
+                    sdy === 1 &&
+                    isTree(x1 - dy, y1 + dx) &&
+                    isTree(x2 - dy, y2 + dx)) ||
+                (sdy === 0 && isTree(x1, y1 + dx) && isTree(x2, y2 + dx))
+            )
+                count += 1
         }
     }
-    return squares.size
+    return count
 }
 
 export const day = import.meta.file.match(/day(\d+)/)![1]!
