@@ -4,7 +4,7 @@ import * as utils from './utils'
 export const part1: Part = input => () => {
     utils.assert(
         input[0]?.length === input.length,
-        'Invalid input. Expected a sqaure',
+        'Invalid input. Expected a square',
     )
 
     const isTree = (x: number, y: number) => input[y]?.[x] === '#'
@@ -34,7 +34,7 @@ export const part1: Part = input => () => {
 export const part2: Part = input => () => {
     utils.assert(
         input[0]?.length === input.length,
-        'Invalid input. Expected a sqaure',
+        'Invalid input. Expected a square',
     )
 
     const isTree = (x: number, y: number) => input[y]?.[x] === '#'
