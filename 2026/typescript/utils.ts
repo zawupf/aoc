@@ -279,20 +279,16 @@ export function min(a: number, b: number): number {
     return Math.min(a, b)
 }
 
-export function minBy<T>(
-    fn: (value: T) => number,
-): (a: number, b: T) => number {
-    return (a, b) => Math.min(a, fn(b))
+export function minBy<T>(fn: (value: T) => number): (a: T, b: T) => T {
+    return (a, b) => (fn(a) <= fn(b) ? a : b)
 }
 
 export function max(a: number, b: number): number {
     return Math.max(a, b)
 }
 
-export function maxBy<T>(
-    fn: (value: T) => number,
-): (a: number, b: T) => number {
-    return (a, b) => Math.max(a, fn(b))
+export function maxBy<T>(fn: (value: T) => number): (a: T, b: T) => T {
+    return (a, b) => (fn(b) <= fn(a) ? a : b)
 }
 
 export function groupBy<K extends keyof any, V>(
