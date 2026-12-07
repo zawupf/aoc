@@ -52,12 +52,169 @@ export const part1: Part = input => () => {
     return resolve('SHOVEL').join()
 }
 
-export const part2: Part = input => () => utils.notImplemented()
+export const part2: Part = input => () => {
+    type Resolver = () => [number, number] | undefined
+    const resolvers: Record<string, Resolver[]> = {}
+    const cache: Record<string, [number, number]> = {}
+    const missedCache = new Set<string>()
+    const visited = new Set<string>()
+    const allIds = new Set<string>()
+    let lastFoundId: string | undefined = undefined
+
+    const resolve = (id: string) => {
+        let value = cache[id]
+        if (value) return value
+
+        if (visited.has(id) || missedCache.has(id)) return undefined
+        // if (visited.has(id)) return undefined
+
+        // console.log(id, visited.size)
+
+        visited.add(id)
+        for (let r of resolvers[id] ?? []) {
+            value = r()
+            if (value) {
+                lastFoundId = id
+                cache[id] = value
+                missedCache.clear()
+                visited.clear()
+                console.log('Found:', id, value)
+                break
+            }
+        }
+        visited.delete(id)
+        if (!value) missedCache.add(id)
+        return value
+    }
+
+    input.forEach(line => {
+        {
+            const m = /^(\w+) is at (\d+),(\d+)$/.exec(line)
+            if (m) {
+                const [, id, x, y] = m
+                allIds.add(id!)
+                cache[id!] = [utils.parseInt(x!), utils.parseInt(y!)]
+                return
+            }
+        }
+        {
+            const m = /^(\w+) is ([+-]\d+),([+-]\d+) from (\w+)$/.exec(line)
+            if (m) {
+                const [, id, dx, dy, fromId] = m
+                allIds.add(id!)
+                allIds.add(fromId!)
+
+                let rs = resolvers[id!] ?? []
+                rs.push(() => {
+                    const c = resolve(fromId!)
+                    if (!c) return undefined
+
+                    const [x, y] = c
+                    return [x + utils.parseInt(dx!), y + utils.parseInt(dy!)]
+                })
+                resolvers[id!] = rs
+
+                rs = resolvers[fromId!] ?? []
+                rs.push(() => {
+                    const c = resolve(id!)
+                    if (!c) return undefined
+
+                    const [x, y] = c
+                    return [x - utils.parseInt(dx!), y - utils.parseInt(dy!)]
+                })
+                resolvers[fromId!] = rs
+
+                return
+            }
+        }
+        {
+            const m = /^(\w+) is between (\w+) and (\w+)$/.exec(line)
+            if (m) {
+                const [, id, id1, id2] = m
+                allIds.add(id!)
+                allIds.add(id1!)
+                allIds.add(id2!)
+
+                let rs = resolvers[id!] ?? []
+                rs.push(() => {
+                    const c1 = resolve(id1!)
+                    const c2 = resolve(id2!)
+                    if (!c1 || !c2) return
+
+                    const [x1, y1] = c1
+                    const [x2, y2] = c2
+                    return [x1 + (x2 - x1) / 2, y1 + (y2 - y1) / 2]
+                })
+                resolvers[id!] = rs
+
+                rs = resolvers[id1!] ?? []
+                rs.push(() => {
+                    const m = resolve(id!)
+                    const p = resolve(id2!)
+                    if (!m || !p) return
+
+                    const [xm, ym] = m
+                    const [x, y] = p
+                    return [xm + xm - x, ym + ym - y]
+                })
+                resolvers[id1!] = rs
+
+                rs = resolvers[id2!] ?? []
+                rs.push(() => {
+                    const m = resolve(id!)
+                    const p = resolve(id1!)
+                    if (!m || !p) return
+
+                    const [xm, ym] = m
+                    const [x, y] = p
+                    return [xm + xm - x, ym + ym - y]
+                })
+                resolvers[id2!] = rs
+
+                return
+            }
+        }
+    })
+
+    // console.log(new Set(Object.values(resolvers).map(a => a.length)))
+
+    const run = (id: string) => {
+        lastFoundId = undefined
+        visited.clear()
+        missedCache.clear()
+        return resolve(id)
+    }
+
+    let result: [number, number] | undefined = undefined
+    while (!(result = run('X'))) {
+        const remainingIds = Array.from(
+            allIds.difference(new Set(Object.keys(cache))),
+        )
+        console.log('Remaining:', remainingIds.length)
+
+        let foundSomething = false
+        remainingIds.forEach(id => {
+            run(id)
+            if (lastFoundId) foundSomething = true
+        })
+        remainingIds.forEach(id => {
+            run(id)
+            if (lastFoundId) foundSomething = true
+        })
+        remainingIds.forEach(id => {
+            run(id)
+            if (lastFoundId) foundSomething = true
+        })
+
+        if (!foundSomething) utils.panic('No more values resolved!')
+    }
+    return result?.join()
+}
 
 export const day = import.meta.file.match(/day(\d+)/)![1]!
 export const input = await utils.readInputLines(day)
 part1.solution = '17845,13930'
-part2.solution = ''
+part2.solution = ' '
 
 export const main = import.meta.main
 if (main) {
