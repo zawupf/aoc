@@ -11,8 +11,8 @@ pub fn part2(input: []const u8, gpa: Allocator) !Day.Result2 {
     return run(findMin, input, gpa);
 }
 
-pub fn run(next: fn (std.AutoArrayHashMapUnmanaged(u32, u32)) u32, input: []const u8, gpa: Allocator) !u32 {
-    var counts: std.AutoArrayHashMapUnmanaged(u32, u32) = .empty;
+pub fn run(next: fn (std.AutoHashMap(u32, u32)) u32, input: []const u8, gpa: Allocator) !u32 {
+    var counts: std.AutoHashMap(u32, u32) = .empty;
     defer counts.deinit(gpa);
 
     var lines = aoc.splitLines(aoc.trim(input));
@@ -28,16 +28,26 @@ pub fn run(next: fn (std.AutoArrayHashMapUnmanaged(u32, u32)) u32, input: []cons
     return next(counts) * next(counts) * next(counts);
 }
 
-fn findMin(counts: std.AutoArrayHashMapUnmanaged(u32, u32)) u32 {
-    const i = std.mem.findMin(u32, counts.values());
-    counts.values()[i] = std.math.maxInt(u32);
-    return counts.keys()[i];
+fn findMin(counts: std.AutoHashMap(u32, u32)) u32 {
+    var iter = counts.iterator();
+    var minEntry: std.AutoHashMap(u32, u32).Entry = iter.next().?;
+    while (iter.next()) |entry| {
+        if (entry.value_ptr.* < minEntry.value_ptr.*)
+            minEntry = entry;
+    }
+    minEntry.value_ptr.* = std.math.maxInt(u32);
+    return minEntry.key_ptr.*;
 }
 
-fn findMax(counts: std.AutoArrayHashMapUnmanaged(u32, u32)) u32 {
-    const i = std.mem.findMax(u32, counts.values());
-    counts.values()[i] = 0;
-    return counts.keys()[i];
+fn findMax(counts: std.AutoHashMap(u32, u32)) u32 {
+    var iter = counts.iterator();
+    var maxEntry: std.AutoHashMap(u32, u32).Entry = iter.next().?;
+    while (iter.next()) |entry| {
+        if (entry.value_ptr.* > maxEntry.value_ptr.*)
+            maxEntry = entry;
+    }
+    maxEntry.value_ptr.* = 0;
+    return maxEntry.key_ptr.*;
 }
 
 pub const Day = aoc.DayInfo(dayId(), u32, u32, 225441216, 62025920, @This(), &.{.{

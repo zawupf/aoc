@@ -27,7 +27,7 @@ pub fn part2(input: []const u8, gpa: Allocator) !Day.Result2 {
     var count: u16 = 0;
     var rolls = try findRemovableRolls(&grid, null, rollsBuffer);
 
-    var nextCandidates: std.AutoArrayHashMapUnmanaged(Grid.Pos, void) = .empty;
+    var nextCandidates: std.AutoHashMap(Grid.Pos, void) = .empty;
     defer nextCandidates.deinit(gpa);
     while (rolls.len > 0) {
         count += @intCast(rolls.len);
@@ -44,18 +44,23 @@ pub fn part2(input: []const u8, gpa: Allocator) !Day.Result2 {
             }
         }
 
-        rolls = try findRemovableRolls(&grid, nextCandidates.keys(), rollsBuffer);
+        rolls = try findRemovableRolls(&grid, &nextCandidates.keyIterator(), rollsBuffer);
     }
 
     return count;
 }
 
-fn findRemovableRolls(grid: *const Grid, process: ?[]Grid.Pos, buffer: []Grid.Pos) ![]Grid.Pos {
+fn findRemovableRolls(
+    grid: *const Grid,
+    process: ?*const std.AutoHashMap(Grid.Pos, void).KeyIterator,
+    buffer: []Grid.Pos,
+) ![]Grid.Pos {
     var rolls: std.ArrayList(Grid.Pos) = .initBuffer(buffer);
 
-    if (process) |positions| {
-        for (positions) |pos| {
-            if (canRemoveRoll(grid, pos)) try rolls.appendBounded(pos);
+    if (process) |positions_| {
+        var positions = positions_.*;
+        while (positions.next()) |pos| {
+            if (canRemoveRoll(grid, pos.*)) try rolls.appendBounded(pos.*);
         }
     } else {
         for (grid.buf, 0..) |field, index| {
