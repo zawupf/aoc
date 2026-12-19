@@ -4,12 +4,8 @@
     "type": "module",
     "private": true,
     "scripts": {
-        "check": "tsc --noEmit"
     },
     "devDependencies": {
-        "@types/bun": "^1.4.5"
-    },
-    "peerDependencies": {
-        "typescript": "^7.0.2"
+        "@types/bun": "^1.5.0"
     }
 }
