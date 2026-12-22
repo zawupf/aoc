@@ -16,7 +16,7 @@ export const part1: Part = input => () => {
     }
 
     const [maxCount] = connections.entries().reduce(
-        utils.maxBy(([id, n]) => n.size),
+        utils.maxBy(([, n]) => n.size),
         [0, new Set()] as const,
     )
     return maxCount.toString()
@@ -48,11 +48,6 @@ const solve2 = (
 
     const id2pos = new Map<number, Pos>()
     const pinnedEdges = new Set<string>()
-
-    const pinNode = (id: number, pos: Pos) => {
-        const kpos = posKey(pos)
-        id2pos.set(id, pos)
-    }
 
     const pinEdge = (e: Edge) => pinnedEdges.add(edgeKey(e))
 
@@ -92,12 +87,15 @@ const solve2 = (
     const [id1, corners] = connections.entries().find(([, v]) => v.size === 2)!
     const [id2] = corners.values().toArray() as [number, number]
     let edge: Edge = [id1, id2]
-    pinNode(id1, [0, 0])
-    pinNode(id2, [1, 0])
+    id2pos.set(id1, [0, 0])
+    id2pos.set(id2, [1, 0])
     pinEdge(edge)
 
+    const requiredIds = [...constraints.keys(), resultId]
     const stack: Edge[] = [edge]
     while ((edge = stack.pop()!)) {
+        if (requiredIds.every(id => id2pos.has(id))) break
+
         const [e, r] = findParallelEdges(edge)
         if (e == null) continue
 
@@ -112,8 +110,8 @@ const solve2 = (
         const p1: Pos = [b1x + dx, b1y + dy]
         const p2: Pos = [b2x + dx, b2y + dy]
 
-        pinNode(eid1, p1)
-        pinNode(eid2, p2)
+        id2pos.set(eid1, p1)
+        id2pos.set(eid2, p2)
         const edges: Edge[] = [[bid1, eid1], [bid2, eid2], e]
         edges.forEach(pinEdge)
         stack.push(...edges)
