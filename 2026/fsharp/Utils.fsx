@@ -185,7 +185,7 @@ module Dictionary =
             d[key] <- value
             value
 
-let inline useCacheWith (initialEntries) =
+let inline useCacheWith initialEntries =
     let cache = initialEntries |> Dictionary.ofSeq
     fun key buildValue -> Dictionary.getOrInsertWith cache key buildValue
 
@@ -234,8 +234,8 @@ module String =
 
     let inline split<'a> (sep: 'a) (string: string) =
         match box sep with
-        | :? char as sep -> string.Split(sep)
-        | :? string as sep -> string.Split(sep)
+        | :? char as sep -> string.Split sep
+        | :? string as sep -> string.Split sep
         | _ -> failwith "Utils.String.split separator must be char or string"
 
     let inline splitNoEmpty<'a> (sep: 'a) (string: string) =
@@ -259,7 +259,7 @@ module String =
 
     let inline ofChars<'a> chars = System.String.Concat<'a> chars
 
-    let substring i (string: string) = string.Substring(i)
+    let substring i (string: string) = string.Substring i
 
     let startsWith (prefix: string) (string: string) = string.StartsWith prefix
 
@@ -271,7 +271,7 @@ module String =
 
 open System.IO
 
-let private _join dir name = Path.Join([| dir; name |])
+let private _join dir name = Path.Join [| dir; name |]
 
 let private _exists = File.Exists
 
@@ -293,14 +293,14 @@ let useFileCache getterFn =
     let mutable cache = Map.empty
 
     fun key ->
-        match cache.TryFind(key) with
+        match cache.TryFind key with
         | Some value -> value
         | None ->
             let value = getterFn key
             cache <- cache |> Map.add key value
             value
 
-let private _readLines filename = File.ReadLines(filename) |> Seq.toArray
+let private _readLines filename = File.ReadLines filename |> Seq.toArray
 
 let readInputLines = useFileCache (_findInputFile >> _readLines)
 
@@ -309,9 +309,7 @@ let private _readAllText filename = File.ReadAllText(filename).Trim()
 let readInputText = useFileCache (_findInputFile >> _readAllText)
 
 let readInputExact =
-    useFileCache (
-        _findInputFile >> (fun filename -> File.ReadAllText(filename))
-    )
+    useFileCache (_findInputFile >> fun filename -> File.ReadAllText filename)
 
 module Math =
     let permutations list =
@@ -333,7 +331,7 @@ module Math =
     let inline greatestCommonDivisor a b =
         let rec gcd x y = if y |> isZero then x else gcd y (x % y)
 
-        match (abs a, abs b) with
+        match abs a, abs b with
         | a, b when a < b -> b, a
         | a, b -> a, b
         ||> gcd
@@ -556,7 +554,7 @@ module Range =
                         (fun (range, ranges) r ->
                             match tryMerge range r with
                             | Some range -> range, ranges
-                            | None -> range, (r :: ranges))
+                            | None -> range, r :: ranges)
                         (range, [])
 
                 loop (range :: result) ranges
